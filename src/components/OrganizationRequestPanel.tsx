@@ -13,11 +13,11 @@ const labels: Record<string, string> = { pending: "در انتظار تأیید 
 export function OrganizationRequestForm({ categoryId, organizationId }: { categoryId: string; organizationId: string }) {
   const category = ORGANIZATION_CATEGORIES.find((item) => item.id === categoryId);
   const [services, setServices] = useState<string[]>([]);
-  const [name, setName] = useState(""); const [contact, setContact] = useState(""); const [details, setDetails] = useState("");
-  const [role,setRole]=useState(""); const [email,setEmail]=useState(""); const [evidence,setEvidence]=useState(""); const [needs,setNeeds]=useState<Record<string,string>>({});
+  const [name, setName] = useState(""); const [contact, setContact] = useState(""); 
+  const [role,setRole]=useState(""); const [email,setEmail]=useState("");  const [needs,setNeeds]=useState<Record<string,string>>({});
   const [packages,setPackages]=useState<Package[]>([]); const [packageId,setPackageId]=useState("");
   useEffect(()=>{ let cancelled=false; void (async()=>{try{const rows=await db().list("organization_packages");if(!cancelled)setPackages(rows);}catch{}})();return()=>{cancelled=true;};},[]);
-  const [confirmed, setConfirmed] = useState(false); const [busy, setBusy] = useState(false); const [error, setError] = useState("");
+   const [busy, setBusy] = useState(false); const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState<Request | null>(null); const key = useRef("");
   useEffect(() => { setServices([]); setNeeds({}); setPackageId(""); setSubmitted(null); setError(""); key.current = ""; }, [categoryId, organizationId]);
   if (!category) return null;
@@ -26,7 +26,7 @@ export function OrganizationRequestForm({ categoryId, organizationId }: { catego
     setBusy(true); setError("");
     try {
       if (!key.current) key.current = crypto.randomUUID();
-      const result = await db().insert("organization_requests", { clientKey: key.current, categoryId, organizationId, services, requesterName: name, contact, details, representativeConfirmed: confirmed, representativeRole:role, workEmail:email, evidence, needs, packageId, notificationConsent:{email:false,sms:false} });
+      const result = await db().insert("organization_requests", { clientKey: key.current, categoryId, organizationId, services, requesterName: name, contact, representativeRole:role, workEmail:email, needs, packageId, notificationConsent:{email:false,sms:false} });
       setSubmitted(result);
       window.dispatchEvent(new Event("organization-requests-changed"));
     } catch (err) { setError(err instanceof Error ? err.message : "ثبت درخواست انجام نشد؛ دوباره تلاش کنید."); }
@@ -41,14 +41,14 @@ export function OrganizationRequestForm({ categoryId, organizationId }: { catego
       <label className="block text-sm">نام درخواست‌کننده<input required minLength={2} maxLength={120} value={name} onChange={(event) => setName(event.target.value)} className="mt-2 h-11 w-full rounded-lg border border-input bg-background px-3" /></label>
       <label className="block text-sm">سمت شما در سازمان<input required minLength={2} maxLength={120} value={role} onChange={e=>setRole(e.target.value)} className="mt-2 h-11 w-full rounded-lg border border-input bg-background px-3"/></label>
       <label className="block text-sm">ایمیل کاری<input required type="email" dir="ltr" maxLength={200} value={email} onChange={e=>setEmail(e.target.value)} className="mt-2 h-11 w-full rounded-lg border border-input bg-background px-3"/></label>
-      <label className="block text-sm">مدرک نمایندگی یا راه بررسی رسمی<textarea required minLength={10} maxLength={1500} value={evidence} onChange={e=>setEvidence(e.target.value)} className="mt-2 w-full rounded-lg border border-input bg-background p-3"/></label>
+      
       {needsQuestions(categoryId).map(question=><label key={question} className="block text-sm">{question}<textarea required maxLength={500} value={needs[question]??""} onChange={e=>setNeeds(values=>({...values,[question]:e.target.value}))} className="mt-2 w-full rounded-lg border border-input bg-background p-3"/></label>)}
       <label className="block text-sm">ایمیل یا شمارهٔ تماس<input required minLength={3} maxLength={200} value={contact} onChange={(event) => setContact(event.target.value)} className="mt-2 h-11 w-full rounded-lg border border-input bg-background px-3" /></label>
-      <label className="block text-sm">نیاز سازمان و نتیجهٔ مورد انتظار<textarea required minLength={10} maxLength={2500} rows={3} value={details} onChange={(event) => setDetails(event.target.value)} className="mt-2 w-full rounded-lg border border-input bg-background p-3" /></label>
-      <label className="flex items-start gap-2 text-sm leading-6"><input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} className="mt-1 size-4 shrink-0" />برای درخواست این خدمات از طرف سازمان اجازه دارم.</label>
+      
+      
       <p className="text-xs leading-6 text-muted-foreground">نمایندگی شما باید توسط صاحب SaaS بررسی شود؛ انتخاب سازمان به معنی تأیید هویت یا اتصال به سامانهٔ آن نیست. مهلت بررسی و سپس تحویل، هر مرحله ۳۰ روز است.</p>
       {error && <p role="alert" className="text-sm leading-6">{error}</p>}
-      <button type="submit" disabled={busy || !confirmed || !services.length} className="organization-request-submit inline-flex min-h-11 items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50">{busy ? "در حال ثبت…" : "تأیید و ارسال به مدیر"}</button>
+      <button type="submit" disabled={busy || !services.length} className="organization-request-submit inline-flex min-h-11 items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50">{busy ? "در حال ثبت…" : "تأیید و ارسال به مدیر"}</button>
     </form>}
   </section>;
 }

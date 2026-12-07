@@ -17,7 +17,7 @@ export const PERSONAS: Persona[] = [
     roleTitle: 'مدیر محصول',
     goal: 'ساخت سریع MVP استارتاپ و تست ایده‌ها با هوش مصنوعی',
     pain: 'زمان‌بر بودن یادگیری کدهای سنتی و پیچیدگی‌های ری‌اکت و سرور',
-    avatar: '/__l5e/assets-v1/37676bb5-fabf-42e6-97a0-a98cdbd1de16/prototype-workplace.jpg'
+    avatar: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg'
   }
 ];
 
@@ -52,7 +52,7 @@ export const COURSES: Course[] = [
     category: 'استارتاپ',
     level: 'متوسط',
     duration: '۶ ساعت',
-    coverImage: '/__l5e/assets-v1/37676bb5-fabf-42e6-97a0-a98cdbd1de16/prototype-workplace.jpg',
+    coverImage: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
     instructor: 'سارا تهرانی',
     price: 990000,
     rating: 4.8,
@@ -72,7 +72,7 @@ export const COURSES: Course[] = [
     category: 'مارکتینگ',
     level: 'پیشرفته',
     duration: '۵ ساعت',
-    coverImage: '/__l5e/assets-v1/1976ccb6-1d2e-4dd1-8031-88f332e16f8a/prototype-finance.jpg',
+    coverImage: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
     instructor: 'کامران ناصری',
     price: 790000,
     rating: 4.9,
