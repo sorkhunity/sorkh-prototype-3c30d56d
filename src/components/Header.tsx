@@ -1,3 +1,4 @@
+import OrganizationServices from "./OrganizationServices";
 import React from 'react';
 import { Sparkles, BookOpen, User, CreditCard, LayoutDashboard, Home } from 'lucide-react';
 import { Persona } from '../types';
@@ -101,6 +102,7 @@ export const Header: React.FC<HeaderProps> = ({ currentRoute, onNavigate, curren
           />
         </div>
       </div>
-    </header>
+    <OrganizationServices business={"آموزش وایب کدینگ"} />
+</header>
   );
 };
