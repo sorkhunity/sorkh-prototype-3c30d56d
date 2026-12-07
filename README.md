@@ -1,2 +1,8 @@
-# sorkh-prototype-3c30d56d
-آموزش وایب کدینگ — built with Sorkh.app
+# آموزش وایب کدینگ
+
+Built with Sorkh.app Make.
+
+```
+npm install
+npm run dev
+```
