@@ -1,4 +1,3 @@
-import OrganizationServices from "./components/OrganizationServices";
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import {
   LayoutDashboard,
@@ -490,8 +489,7 @@ export default function App() {
               <span>افزودن آیتم جدید</span>
             </button>
           </div>
-        <OrganizationServices business={"آموزش وایب کدینگ"} />
-</header>
+        </header>
 
         {/* Dynamic View Content */}
         <div className="flex-1 p-6 md:p-8 overflow-y-auto">
