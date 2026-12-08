@@ -1,3 +1,4 @@
+import OrganizationServices from "./OrganizationServices";
 import React from 'react';
 import { Sparkles, Heart, ShieldCheck, Mail, Phone, MapPin } from 'lucide-react';
 
@@ -97,7 +98,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <span className="text-[#C084FC] font-semibold">سارا و علی</span>
           </div>
         </div>
-      </div>
+      <header className="flex min-h-16 items-center justify-end border-b border-border px-4"><OrganizationServices business={"آموزش وایب کدینگ"} /></header>
+</div>
     </footer>
   );
 };
