@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
-import { PersonaSwitcher } from './components/PersonaSwitcher';
+
 import { COURSES, PERSONAS, PRICING_PLANS } from './data/mockData';
 import { Course, Lesson, Persona } from './types';
 import { 
