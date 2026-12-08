@@ -141,16 +141,6 @@ export default function App() {
 
   return (
     <div className="min-h-dvh bg-[#0F172A] text-slate-100 flex flex-col font-sans selection:bg-[#7C3AED] selection:text-white" dir="rtl">
-      {/* Persona Switcher Banner for Demo */}
-      <PersonaSwitcher 
-        currentPersona={currentPersona} 
-        personas={PERSONAS}
-        onSelectPersona={(p) => {
-          setCurrentPersona(p);
-          showToast?.(`پروفایل به ${p.name} (${p.roleTitle}) تغییر یافت.`);
-        }} 
-      />
-
       {/* Main Header */}
       <Header 
         currentRoute={currentRoute} 
