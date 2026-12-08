@@ -1,96 +1,95 @@
 import React from "react";
-import { 
-  LayoutDashboard, 
-  Database, 
-  TrendingUp, 
-  Settings, 
-  HelpCircle,
-  ShieldAlert,
-  Sparkles
-} from "lucide-react";
+import { LayoutDashboard, CheckSquare, Layers, ShieldCheck, CreditCard, Settings, LogOut, Bell, Sparkles } from "lucide-react";
 
 interface SidebarProps {
-  currentTab: string;
-  setCurrentTab: (tab: string) => void;
-  mobileMenuOpen: boolean;
-  setMobileMenuOpen: (open: boolean) => void;
-  itemsCount: number;
+  activeTab: string;
+  setActiveTab: (tab: string) => void;
+  isOpen: boolean;
+  setIsOpen: (open: boolean) => void;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ currentTab, setCurrentTab, mobileMenuOpen, setMobileMenuOpen, itemsCount }) => {
-  const navItems = [
-    { id: "dashboard", label: "داشبورد تحلیلی", icon: LayoutDashboard, badge: null },
-    { id: "data", label: "مدیریت داده‌ها", icon: Database, badge: itemsCount > 0 ? itemsCount : null },
-    { id: "ai", label: "تحلیلگر هوشمند AI", icon: Sparkles, badge: "ویژه" },
-    { id: "pricing", label: "تعرفه‌ها و اشتراک", icon: TrendingUp, badge: null },
-    { id: "settings", label: "تنظیمات سیستم", icon: Settings, badge: null },
+export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, isOpen, setIsOpen }) => {
+  const menuItems = [
+    { id: "dashboard", label: "داشبورد مدیریت", icon: LayoutDashboard },
+    { id: "items", label: "مدیریت پروژه‌ها", icon: Layers },
+    { id: "checklist", label: "چک‌لیست راه‌اندازی", icon: CheckSquare },
+    { id: "pricing", label: "تعرفه‌ها و اشتراک", icon: CreditCard },
+    { id: "audit", label: "تاریخچه رویدادها", icon: ShieldCheck },
+    { id: "settings", label: "تنظیمات کاربری", icon: Settings },
   ];
 
   return (
     <>
-      {/* Mobile overlay */}
-      {mobileMenuOpen && (
+      {isOpen && (
         <div 
-          onClick={() => setMobileMenuOpen?.(false)}
-          className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 md:hidden transition-opacity"
+          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden"
+          onClick={() => setIsOpen?.(false)}
         />
       )}
-
       <aside className={`
-        fixed md:sticky top-16 z-40 h-[calc(100dvh-4rem)] w-64 bg-[#C084FC]/10 backdrop-blur-md border-e border-[#7C3AED]/20
-        transition-transform duration-300 ease-in-out flex flex-col justify-between
-        ${mobileMenuOpen ? "translate-x-0" : "translate-x-full md:translate-x-0"}
+        fixed top-0 bottom-0 right-0 z-50 w-72 bg-[#7C3AED] text-white flex flex-col shadow-2xl transition-transform duration-300 ease-in-out
+        lg:translate-x-0 ${isOpen ? "translate-x-0" : "translate-x-full lg:translate-x-0"}
       `}>
-        <div className="p-4 space-y-1.5 overflow-y-auto">
-          <div className="text-xs font-semibold text-slate-500 uppercase px-3 py-2">منوی اصلی</div>
-          {navItems.map((item) => {
+        <div className="p-6 flex items-center justify-between border-b border-white/10">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white font-black text-xl shadow-inner">
+              ✨
+            </div>
+            <div>
+              <h1 className="font-extrabold text-lg tracking-tight text-white">پروژهپلاس</h1>
+              <p className="text-xs text-[#C084FC]">سامانه هوشمند مدیریت</p>
+            </div>
+          </div>
+          <button 
+            onClick={() => setIsOpen?.(false)}
+            aria-label="بستن منو"
+            className="lg:hidden text-white/80 hover:text-white p-1 rounded-lg"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div className="p-4 mx-4 mt-4 bg-white/10 rounded-xl border border-white/10 flex items-center gap-3">
+          <div className="w-9 h-9 rounded-full bg-[#C084FC] flex items-center justify-center text-[#0F172A] font-bold">
+            مد
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-bold text-white truncate">مدیر سیستم</p>
+            <p className="text-xs text-[#C084FC] truncate">owner@projeplus.ir</p>
+          </div>
+        </div>
+
+        <nav className="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
+          {menuItems.map((item) => {
             const Icon = item.icon;
-            const isActive = currentTab === item.id;
+            const isActive = activeTab === item.id;
             return (
               <button
                 key={item.id}
                 onClick={() => {
-                  setCurrentTab?.(item.id);
-                  setMobileMenuOpen?.(false);
+                  setActiveTab?.(item.id);
+                  setIsOpen?.(false);
                 }}
                 className={`
-                  w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium transition-all
+                  w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all duration-200
                   ${isActive 
-                    ? "bg-[#7C3AED] text-white shadow-md shadow-purple-500/20 font-semibold" 
-                    : "text-slate-700 hover:bg-[#7C3AED]/10 hover:text-[#7C3AED]"
-                  }
+                    ? "bg-[#C084FC] text-[#0F172A] font-bold shadow-lg shadow-black/10" 
+                    : "text-white/90 hover:bg-white/10 hover:text-white"}
                 `}
               >
-                <div className="flex items-center gap-3">
-                  <Icon className={`w-5 h-5 ${isActive ? "text-white" : "text-[#7C3AED]"}`} />
-                  <span>{item.label}</span>
-                </div>
-                {item.badge !== null && (
-                  <span className={`text-xs px-2 py-0.5 rounded-full ${isActive ? "bg-white/20 text-white" : "bg-purple-100 text-[#7C3AED]"}`}>
-                    {item.badge}
-                  </span>
-                )}
+                <Icon className={`w-5 h-5 ${isActive ? "text-[#0F172A]" : "text-[#C084FC]"}`} />
+                <span>{item.label}</span>
               </button>
             );
           })}
-        </div>
+        </nav>
 
-        {/* Bottom card or helper */}
-        <div className="p-4 m-3 rounded-2xl bg-gradient-to-br from-[#7C3AED] to-[#5B21B6] text-white shadow-lg relative overflow-hidden">
-          <div className="absolute -left-4 -bottom-4 w-20 h-20 bg-white/10 rounded-full blur-xl pointer-events-none" />
-          <h4 className="font-bold text-sm mb-1 flex items-center gap-1.5">
-            <Sparkles className="w-4 h-4 text-amber-300" />
-            هوش مصنوعی فعال
-          </h4>
-          <p className="text-xs text-purple-200 mb-3 leading-relaxed">
-            آماده تحلیل خودکار داده‌ها و ارائه پیشنهادات بهینه‌سازی.
-          </p>
-          <button 
-            onClick={() => setCurrentTab?.("ai")}
-            className="w-full bg-white text-[#7C3AED] text-xs font-bold py-2 px-3 rounded-xl hover:bg-purple-50 transition-colors shadow"
-          >
-            شروع تحلیل هوشمند
-          </button>
+        <div className="p-4 border-t border-white/10">
+          <div className="bg-black/20 p-4 rounded-xl text-center">
+            <Sparkles className="w-6 h-6 text-[#C084FC] mx-auto mb-2 animate-pulse" />
+            <p className="text-xs font-medium text-white mb-1">دستیار هوشمند فعال</p>
+            <p className="text-[11px] text-[#C084FC]">آماده تحلیل و بهینه‌سازی فرآیندها</p>
+          </div>
         </div>
       </aside>
     </>
